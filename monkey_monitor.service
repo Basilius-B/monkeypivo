@@ -1,0 +1,20 @@
+[Unit]
+Description=Monkey Pivo Monitor
+After=network.target display-manager.service
+Wants=display-manager.service
+
+[Service]
+Type=simple
+User=admin1
+Group=admin1
+Environment="DISPLAY=:0"
+Environment="XAUTHORITY=/home/admin1/.Xauthority"
+Environment="WAYLAND_DISPLAY=wayland-0"
+Environment="XDG_RUNTIME_DIR=/run/user/1000"
+WorkingDirectory=/home/admin1/pet/monkeypivo
+ExecStart=/home/admin1/pet/monkeypivo/.venv/bin/python /home/admin1/pet/monkeypivo/monkey_monitor.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target
